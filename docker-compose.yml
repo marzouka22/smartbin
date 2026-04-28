@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  smartbin:
+    build: .
+    container_name: smartbin_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./best_model.h5:/app/best_model.h5
+      - ./model_tri_dechets.h5:/app/model_tri_dechets.h5
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: always
